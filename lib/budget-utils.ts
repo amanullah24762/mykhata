@@ -1,0 +1,2 @@
+export type BudgetStatus="healthy"|"half"|"low"|"near"|"reached"|"overspent";
+export function budgetProgress(amount:string|number,spent:string|number){const budget=Number(amount),used=Number(spent),percentage=budget>0?used/budget*100:0;const status:BudgetStatus=percentage>100?"overspent":percentage>=100?"reached":percentage>=90?"near":percentage>=75?"low":percentage>=50?"half":"healthy";return{budget,spent:used,percentage,remaining:budget-used,status}}

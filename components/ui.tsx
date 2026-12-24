@@ -1,0 +1,3 @@
+import { cn } from "@/lib/utils";
+export function Card({ className, children }: { className?: string; children: React.ReactNode }) { return <section className={cn("rounded-2xl border border-slate-200/80 bg-white p-5 shadow-soft dark:border-slate-800 dark:bg-slate-900", className)}>{children}</section>; }
+export function EmptyState({ title, description }: { title: string; description: string }) { return <div className="flex min-h-32 flex-col items-center justify-center text-center"><p className="font-medium text-slate-700 dark:text-slate-200">{title}</p><p className="mt-1 max-w-sm text-sm text-slate-500">{description}</p></div>; }

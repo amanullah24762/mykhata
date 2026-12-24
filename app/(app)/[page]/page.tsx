@@ -1,0 +1,4 @@
+import { notFound } from "next/navigation";
+import { Card, EmptyState } from "@/components/ui";
+const pages=["income","expenses","budgets","savings","accounts","recurring","calendar","reports","debts","settings"];
+export default function Placeholder({params}:{params:{page:string}}){const {page}=params;if(!pages.includes(page))notFound();const title=page[0].toUpperCase()+page.slice(1);return <><p className="text-sm font-medium text-sage">MyKhata workspace</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">{title}</h1><p className="mt-2 text-slate-500">This area is ready for the next phase.</p><Card className="mt-8"><EmptyState title={`${title} is ready to be configured`} description="Phase 1 provides the responsive shell and meaningful empty state. Financial functionality will be added in Phase 2."/></Card></>}

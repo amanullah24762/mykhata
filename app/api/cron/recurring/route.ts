@@ -1,0 +1,2 @@
+import{NextRequest,NextResponse}from"next/server";import{createClient}from"@/lib/supabase/server";
+export async function POST(request:NextRequest){const secret=process.env.CRON_SECRET;if(!secret||request.headers.get("authorization")!==`Bearer ${secret}`)return NextResponse.json({error:"Unauthorized"},{status:401});const s=await createClient();const{data,error}=await s.rpc("execute_due_recurring",{p_limit:50});return error?NextResponse.json({error:"Recurring execution failed"},{status:500}):NextResponse.json({processed:data||0});}

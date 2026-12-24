@@ -1,0 +1,1 @@
+export type ExpenseCategory={id:string;name:string;icon:string|null;color:string|null;archived_at:string|null}; export type ExpenseTransaction={id:string;category_id:string;amount:string;expense_date:string;description:string|null;notes:string|null;merchant:string|null;payment_method:string|null;receipt_url:string|null;account_id?:string|null;category?:ExpenseCategory};

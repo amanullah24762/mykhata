@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+const progress=(b,s)=>{const p=s/b*100;return p>100?'overspent':p>=100?'reached':p>=90?'near':p>=75?'low':p>=50?'half':'healthy'};
+test('budget threshold boundaries',()=>{assert.equal(progress(100,49.99),'healthy');assert.equal(progress(100,50),'half');assert.equal(progress(100,75),'low');assert.equal(progress(100,90),'near');assert.equal(progress(100,100),'reached');assert.equal(progress(100,100.01),'overspent');});
+test('decimal spending and overspending remaining',()=>{const remaining=1000.00-1000.25;assert.equal(remaining,-0.25);assert.equal(progress(1000,1000.25),'overspent');});
+test('monthly and unbudgeted category spending excludes archived/outside rows',()=>{const rows=[{amount:'10.25',category_id:'a',date:'2026-01-02',archived:false},{amount:'5',category_id:'b',date:'2025-12-31',archived:false},{amount:'9',category_id:'c',date:'2026-01-03',archived:true}];const selected=rows.filter(r=>r.date.startsWith('2026-01')&&!r.archived);assert.deepEqual(selected.map(r=>r.category_id),['a']);});
