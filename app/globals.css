@@ -4,4 +4,19 @@
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 body { @apply bg-mist text-ink antialiased dark:bg-slate-950 dark:text-slate-100; }
+
+/* Finance dashboard visual language: deep teal surfaces with a bright green accent. */
+.dark body { background: #061a1d; }
+.dark section { border-color: rgba(112, 155, 158, .16); background: #102c30; box-shadow: 0 18px 45px rgba(0, 0, 0, .16); }
+.dark input, .dark select, .dark textarea { border-color: rgba(112, 155, 158, .24); background: #19383c; color: #e7f5f0; }
+.dark input::placeholder, .dark textarea::placeholder { color: #789397; }
+.dark .bg-slate-200 { background-color: #29464a; }
+.dark .bg-slate-100 { background-color: #1d3a3e; }
+.dark .text-slate-500 { color: #91aaad; }
+.dark .text-slate-400 { color: #789397; }
+.dark .text-sage { color: #83e56f; }
+@media (min-width: 1024px) {
+  .dark aside { background: #071f22; border-color: rgba(112, 155, 158, .16); }
+  .dark header { background: rgba(6, 26, 29, .88); border-color: rgba(112, 155, 158, .16); }
+}
 @layer utilities { .text-balance { text-wrap: balance; } }
