@@ -16,6 +16,16 @@ body { @apply bg-mist text-ink antialiased dark:bg-slate-950 dark:text-slate-100
 .dark .finance-shell button.bg-sage, .dark .finance-shell .bg-sage { background-color: #83e56f; color: #08201d; }
 .dark .finance-shell .border-b { border-color: rgba(112, 155, 158, .16); }
 .dark .finance-shell .shadow-soft { box-shadow: 0 18px 45px rgba(0, 0, 0, .16); }
+.dark .finance-shell main > div > .grid.gap-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dark .finance-shell main > div > .grid.gap-4 > section { min-height: 132px; }
+.dark .finance-shell main > div > .grid.gap-6 { align-items: stretch; }
+.dark .finance-shell main > div > section { box-shadow: 0 18px 45px rgba(0, 0, 0, .18); }
+@media (max-width: 900px) {
+  .dark .finance-shell main > div > .grid.gap-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .dark .finance-shell main > div > .grid.gap-4 { grid-template-columns: 1fr; }
+}
 .dark section { border-color: rgba(112, 155, 158, .16); background: #102c30; box-shadow: 0 18px 45px rgba(0, 0, 0, .16); }
 .dark input, .dark select, .dark textarea { border-color: rgba(112, 155, 158, .24); background: #19383c; color: #e7f5f0; }
 .dark input::placeholder, .dark textarea::placeholder { color: #789397; }
