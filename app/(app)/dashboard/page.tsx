@@ -28,8 +28,8 @@ export default async function Dashboard() {
   const totalIncome = (income ?? []).reduce((n, x) => n + Number(x.amount), 0); const day = (expenses ?? []).filter(x => x.expense_date === today).reduce((n, x) => n + Number(x.amount), 0);
   const currency = settings?.currency ?? "PKR"; const budgetAmount = monthlyBudget?.amount ? Number(monthlyBudget.amount) : null;
   const budgetRemaining = budgetAmount === null ? null : budgetAmount - totalExpense; const budgetPct = budgetAmount ? totalExpense / budgetAmount * 100 : 0;
-  return <>
-    <div className="mb-8"><p className="text-sm font-medium text-sage">Your financial overview</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Dashboard</h1></div>
+  return <div className="dashboard-page">
+    <div className="mb-8"><p className="text-sm font-medium text-sage">Personal finance overview</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Good morning 👋</h1><p className="mt-2 text-slate-500">Here’s how your money is doing today.</p></div>
     <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
       <Card><p className="text-sm text-slate-500">Net worth</p><p className="mt-4 text-2xl font-semibold text-sage">{currency} {total.toLocaleString()}</p><p className="mt-2 text-xs text-slate-500">Active account balance</p></Card>
       <Card><p className="text-sm text-slate-500">Income this month</p><p className="mt-4 text-2xl font-semibold text-sage">{currency} {totalIncome.toLocaleString()}</p><p className="mt-2 text-xs text-slate-500">Recorded income</p></Card>
@@ -42,5 +42,5 @@ export default async function Dashboard() {
     <Card className="mt-6"><h2 className="font-semibold">Recent transfers</h2>{!transfers.length ? <EmptyState title="No transfers yet" description="Transfers between your accounts will appear here." /> : <div className="mt-4 space-y-3">{transfers.map(t => <div key={t.id} className="flex justify-between text-sm"><span>{t.source} → {t.destination}<span className="ml-2 text-slate-400">{t.date}</span></span><b>{currency} {Number(t.amount).toLocaleString()}</b></div>)}</div>}</Card>
     <Card className="mt-6"><h2 className="font-semibold">Recent expenses</h2>{expenses?.length ? <div className="mt-4 space-y-3">{expenses.map((e, i) => <div key={i} className="flex justify-between text-sm"><span>Expense<span className="ml-2 text-slate-400">{e.expense_date}</span></span><b className="text-red-600">{currency} {Number(e.amount).toLocaleString()}</b></div>)}</div> : <EmptyState title="No expenses yet" description="Your recent expenses will appear here." />}</Card>
     <SavingsDashboardSummary /><DashboardAnalytics />
-  </>;
+  </div>;
 }
