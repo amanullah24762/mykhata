@@ -4,6 +4,74 @@
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 body { @apply bg-mist text-ink antialiased dark:bg-slate-950 dark:text-slate-100; }
+.finance-shell main { min-width: 0; overflow-x: hidden; }
+.finance-shell aside nav { overflow-y: hidden; }
+.finance-shell section { min-width: 0; }
+/* Transparent glass surfaces across the authenticated website. */
+.finance-shell aside {
+  background: rgba(255,255,255,.72) !important;
+  border-color: rgba(148,163,184,.24) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.finance-shell header {
+  background: rgba(255,255,255,.62) !important;
+  border-color: rgba(148,163,184,.22) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.finance-shell section {
+  background: rgba(255,255,255,.62) !important;
+  border-color: rgba(148,163,184,.25);
+  box-sizing: border-box;
+  padding: 1.35rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Shared form and card rhythm across every finance screen. */
+.finance-shell section { border-radius: 1.25rem; }
+.finance-shell input:not([type="checkbox"]):not([type="radio"]),
+.finance-shell select,
+.finance-shell textarea,
+.finance-shell .input {
+  min-height: 2.75rem;
+  border-radius: .8rem;
+  border: 1px solid #cbd8d1;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  background: #fff;
+  padding: .65rem .85rem;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.finance-shell form { row-gap: .85rem; }
+.finance-shell label { line-height: 1.4; }
+.finance-shell label > input:not([type="checkbox"]):not([type="radio"]),
+.finance-shell label > select,
+.finance-shell label > textarea { display: block; width: 100%; margin-top: .4rem; }
+.finance-shell input:not([type="checkbox"]):not([type="radio"]),
+.finance-shell select { padding-left: 1rem; padding-right: 1rem; }
+.finance-shell input[type="date"],
+.finance-shell input[type="month"],
+.finance-shell input[type="number"],
+.finance-shell input[type="text"],
+.finance-shell input[type="url"] { width: 100%; box-sizing: border-box; }
+.finance-shell form > button { margin-top: .25rem; }
+.finance-shell form .flex { gap: .75rem; }
+.finance-shell input:focus,
+.finance-shell select:focus,
+.finance-shell textarea:focus {
+  border-color: #1f8f5f;
+  outline: 2px solid rgba(31,143,95,.28);
+  box-shadow: 0 0 0 3px rgba(31,143,95,.12);
+}
+.finance-shell select { cursor: pointer; padding-right: 2.25rem; }
+.finance-shell textarea { min-height: 6rem; resize: vertical; }
+.finance-shell button.button { min-height: 2.75rem; border-radius: .8rem; padding: .65rem 1rem; }
+.finance-shell .shadow-soft { box-shadow: 0 12px 34px rgba(25,50,35,.06); }
+.finance-shell h1 { line-height: 1.15; }
+.finance-shell h2 { line-height: 1.3; }
 
 /* Finance dashboard visual language: deep teal surfaces with a bright green accent. */
 .dark body { background: #061a1d; }
@@ -37,10 +105,16 @@ body { @apply bg-mist text-ink antialiased dark:bg-slate-950 dark:text-slate-100
   .dark .finance-shell main > div > .grid.gap-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .finance-shell section { padding: 1rem; }
+  .finance-shell form.grid { grid-template-columns: 1fr; }
   .dark .finance-shell main > div > .grid.gap-4 { grid-template-columns: 1fr; }
 }
 .dark section { border-color: rgba(112, 155, 158, .16); background: #102c30; box-shadow: 0 18px 45px rgba(0, 0, 0, .16); }
 .dark input, .dark select, .dark textarea { border-color: rgba(112, 155, 158, .24); background: #19383c; color: #e7f5f0; }
+.dark .finance-shell input:not([type="checkbox"]):not([type="radio"]), .dark .finance-shell select, .dark .finance-shell textarea, .dark .finance-shell .input { border: 1px solid rgba(148,190,190,.42); background: #19383c; color: #e7f5f0; }
+.dark .finance-shell aside { background: rgba(7,31,34,.72) !important; }
+.dark .finance-shell header { background: rgba(6,26,29,.62) !important; }
+.dark .finance-shell section { background: rgba(16,44,48,.68) !important; border-color: rgba(112,155,158,.22); }
 .dark input::placeholder, .dark textarea::placeholder { color: #789397; }
 .dark .bg-slate-200 { background-color: #29464a; }
 .dark .bg-slate-100 { background-color: #1d3a3e; }
