@@ -13,13 +13,16 @@ export default async function Dashboard() {
   if (!user) redirect("/login");
   const start = new Date(); start.setDate(1);
   const today = new Date().toISOString().slice(0, 10); const month = start.toISOString().slice(0, 10);
-  const [{ data: expenses }, { data: income }, { data: settings }, { data: accounts }, { data: ledger }, { data: monthlyBudget }, { data: categoryBudgets }] = await Promise.all([
+  const trendStart = new Date(); trendStart.setMonth(trendStart.getMonth() - 5, 1); const trendFrom = trendStart.toISOString().slice(0, 10);
+  const [{ data: expenses }, { data: income }, { data: settings }, { data: accounts }, { data: ledger }, { data: monthlyBudget }, { data: categoryBudgets }, { data: trendExpenses }, { data: trendIncome }] = await Promise.all([
     s.from("expense_transactions").select("amount,expense_date,category_id,category:expense_categories(name,archived_at)").eq("user_id", user.id).is("archived_at", null).gte("expense_date", month).order("expense_date", { ascending: false }),
     s.from("income_transactions").select("amount,received_date").eq("user_id", user.id).is("archived_at", null).gte("received_date", month),
     s.from("user_settings").select("currency").eq("user_id", user.id).maybeSingle(), s.rpc("active_account_balances"),
     s.from("account_transactions").select("id,account_id,transaction_type,amount,transfer_id,transaction_date,description").eq("user_id", user.id).order("transaction_date", { ascending: false }).order("id", { ascending: false }).limit(20),
     s.from("monthly_budgets").select("amount").eq("user_id", user.id).eq("budget_month", month).is("archived_at", null).maybeSingle(),
     s.from("category_budgets").select("id,category_id,amount,category:expense_categories(name,archived_at)").eq("user_id", user.id).eq("budget_month", month).is("archived_at", null),
+    s.from("expense_transactions").select("amount,expense_date,category:expense_categories(name)").eq("user_id", user.id).is("archived_at", null).gte("expense_date", trendFrom),
+    s.from("income_transactions").select("amount,received_date").eq("user_id", user.id).is("archived_at", null).gte("received_date", trendFrom),
   ]);
   const safeAccounts = (accounts ?? []) as Account[]; const balances: Record<string, string> = {};
   for (const a of safeAccounts) balances[a.id] = String((a as Account & { balance?: number }).balance ?? a.opening_balance);
@@ -28,7 +31,7 @@ export default async function Dashboard() {
   const totalIncome = (income ?? []).reduce((n, x) => n + Number(x.amount), 0); const day = (expenses ?? []).filter(x => x.expense_date === today).reduce((n, x) => n + Number(x.amount), 0);
   const currency = settings?.currency ?? "PKR"; const budgetAmount = monthlyBudget?.amount ? Number(monthlyBudget.amount) : null;
   const budgetRemaining = budgetAmount === null ? null : budgetAmount - totalExpense; const budgetPct = budgetAmount ? totalExpense / budgetAmount * 100 : 0;
-  const visualTransactions = [...(income ?? []).map(x => ({ date: x.received_date, amount: x.amount, kind: "income" as const })), ...(expenses ?? []).map(x => ({ date: x.expense_date, amount: x.amount, kind: "expense" as const, category: (x.category as { name?: string } | null)?.name }))];
+  const visualTransactions = [...(trendIncome ?? []).map(x => ({ date: x.received_date, amount: x.amount, kind: "income" as const })), ...(trendExpenses ?? []).map(x => ({ date: x.expense_date, amount: x.amount, kind: "expense" as const, category: (x.category as { name?: string } | null)?.name }))];
   return <div className="dashboard-page">
     <div className="mb-8"><p className="text-sm font-medium text-sage">Personal finance overview</p><h1 className="mt-1 text-3xl font-semibold tracking-tight">Good morning 👋</h1><p className="mt-2 text-slate-500">Here’s how your money is doing today.</p></div>
     <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
