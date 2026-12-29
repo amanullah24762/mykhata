@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { Card, EmptyState } from "@/components/ui";
 import { groupTransfers, activeAccountTotal } from "@/lib/account-utils";
 import { SavingsDashboardSummary } from "@/components/savings-dashboard-summary";
-import { DashboardAnalytics } from "@/components/dashboard-analytics";
 import { DashboardVisuals } from "@/components/dashboard-visuals";
 import type { Account, AccountTransaction } from "@/lib/account";
 
@@ -44,6 +43,6 @@ export default async function Dashboard() {
     <Card className="mt-6"><h2 className="font-semibold">Category budget warnings</h2>{!categoryBudgets?.length ? <p className="mt-3 text-sm text-slate-500">No category budgets for this month.</p> : <div className="mt-4 space-y-3">{categoryBudgets.map(b => { const spent = (expenses ?? []).filter(e => e.category_id === b.category_id).reduce((n, e) => n + Number(e.amount), 0); const amount = Number(b.amount); const pct = amount > 0 ? spent / amount * 100 : 0; const state = pct > 100 ? "Overspending" : pct >= 100 ? "Budget reached" : pct >= 90 ? "Near limit" : pct >= 75 ? "Getting low" : "On track"; const name = (b.category as { name?: string } | null)?.name ?? "Missing category"; return <div key={b.id} className="rounded-xl border p-3"><div className="flex justify-between text-sm"><span>{name}</span><b className={pct >= 100 ? "text-red-600" : pct >= 75 ? "text-amber-600" : "text-sage"}>{state}</b></div><div className="mt-1 flex justify-between text-xs text-slate-500"><span>{currency} {spent.toLocaleString()} / {currency} {amount.toLocaleString()}</span><span>{pct.toFixed(1)}%</span></div></div>; })}</div>}</Card>
     <Card className="mt-6"><h2 className="font-semibold">Recent transfers</h2>{!transfers.length ? <EmptyState title="No transfers yet" description="Transfers between your accounts will appear here." /> : <div className="mt-4 space-y-3">{transfers.map(t => <div key={t.id} className="flex justify-between text-sm"><span>{t.source} → {t.destination}<span className="ml-2 text-slate-400">{t.date}</span></span><b>{currency} {Number(t.amount).toLocaleString()}</b></div>)}</div>}</Card>
     <Card className="mt-6"><h2 className="font-semibold">Recent expenses</h2>{expenses?.length ? <div className="mt-4 space-y-3">{expenses.map((e, i) => <div key={i} className="flex justify-between text-sm"><span>Expense<span className="ml-2 text-slate-400">{e.expense_date}</span></span><b className="text-red-600">{currency} {Number(e.amount).toLocaleString()}</b></div>)}</div> : <EmptyState title="No expenses yet" description="Your recent expenses will appear here." />}</Card>
-    <SavingsDashboardSummary /><DashboardAnalytics />
+    <SavingsDashboardSummary />
   </div>;
 }
